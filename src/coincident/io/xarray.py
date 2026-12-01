@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from importlib import resources
 from typing import Any
 
 import geopandas as gpd
@@ -34,10 +35,14 @@ from coincident.search.wesm import query_tnm_api
 # Sets GDAL_DISABLE_READDIR_ON_OPEN to 'EMPTY_DIR' etc.
 odc.stac.configure_rio(cloud_defaults=True, VSICURL_PC_URL_SIGNING="YES")
 
+# Warped VRTs that reproject each DEM to EPSG:7912 on read, copied from
+# uw-cryo/3D_CRS_Transformation_Resources. They ship with the package so that
+# loading does not depend on that repository's file layout.
 # TODO: investigate performance of GTI versus VRT
-cop_to_7912 = "https://raw.githubusercontent.com/uw-cryo/3D_CRS_Transformation_Resources/refs/heads/main/globaldems/COP30_hh_7912.vrt"
-nasadem_to_7912 = "https://raw.githubusercontent.com/uw-cryo/3D_CRS_Transformation_Resources/refs/heads/main/globaldems/nasadem_7912.vrt"
-threedep_to_7912 = "https://raw.githubusercontent.com/uw-cryo/3D_CRS_Transformation_Resources/refs/heads/main/3dep/USGS_Seamless_DEM_13_7912.vrt"
+_vrt_dir = resources.files("coincident.io") / "vrt"
+cop_to_7912 = str(_vrt_dir / "COP30_hh_7912.vrt")
+nasadem_to_7912 = str(_vrt_dir / "nasadem_7912.vrt")
+threedep_to_7912 = str(_vrt_dir / "USGS_Seamless_DEM_13_7912.vrt")
 
 
 def _open_rasterio_dataarray(path: str, **kwargs: Any) -> xr.DataArray:
