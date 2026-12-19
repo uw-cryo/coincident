@@ -794,8 +794,12 @@ def load_gliht(
             masked=mask,
             **kwargs,
         )
-        da = da.rename({"band": "time"})
-        da["time"] = item.datetime
+        # Replace the length-1 "band" dimension with a "time" dimension coordinate.
+        # Assigning a scalar (da["time"] = item.datetime) leaves a 0-d "time"
+        # variable alongside a "time" dimension, which newer xarray/rioxarray reject
+        # ("dimension 'time' already exists as a scalar variable").
+        time = gpd.pd.DatetimeIndex([item.datetime]).tz_localize(None)
+        da = da.rename({"band": "time"}).assign_coords(time=time)
 
         if aoi is not None:
             da = da.rio.clip_box(*aoi.total_bounds, crs=aoi.crs)
