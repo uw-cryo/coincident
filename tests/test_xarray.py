@@ -172,5 +172,7 @@ def test_load_gliht():
     assert da_chm.shape == (1, 1013, 637)
     assert da_chm.dtype == "float32"
     assert {"x", "y", "time", "spatial_ref"} == set(da_chm.coords)
+    assert da_chm.time.dims == ("time",)
+    assert np.issubdtype(da_chm.time.dtype, np.datetime64)
     assert da_chm.rio.resolution() == (1.0, -1.0)
     assert da_chm.rio.crs.to_epsg() == 32618
