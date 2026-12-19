@@ -111,3 +111,19 @@ calculation, haversine distance, DEM sampling, map tile fetching.
 ALWAYS run `pixi run test` after making changes to code. RUN
 `pixi run networktest` if you modified any code that interacts with external
 APIs or requires internet access.
+
+Before pushing a branch or opening a pull request, read the contributing guide
+(`docs/user_guide/contribute.md`, linked from `.github/CONTRIBUTING.md`) and run
+its checks locally: `pixi run test`, `pixi run lint`, `pixi run typecheck` and
+`pixi run precommit` must pass (plus `pixi run networktest` and `pixi run docs`
+when the change touches external APIs or documentation).
+
+GitHub Actions are pinned in `.github/workflows/actions.lock`. After adding or
+changing a `uses:` in a workflow, run `gh actions-lock` (install once with
+`gh extension install github/gh-actions-lock`) and commit the updated lockfile;
+CI runs `gh actions-lock --verify`.
+
+Do NOT link to upstream (third-party repository) issues or pull requests in
+commit messages, PR descriptions, issues, or code comments unless explicitly
+directed to. Linking creates a cross-reference notification on the upstream
+item.
