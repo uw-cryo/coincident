@@ -1,5 +1,7 @@
 .claude
 *.vrt
+# Warped VRTs that load_dem_7912 opens (package data)
+!src/coincident/io/vrt/*.vrt
 *.bak
 notebooks/
 tests/debug.ipynb
