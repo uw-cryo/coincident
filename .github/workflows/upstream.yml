@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
 
       # Only install the pixi binary; the committed lockfile is not used
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           manifest-path: pyproject.toml
           run-install: false
